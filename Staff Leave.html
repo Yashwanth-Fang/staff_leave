@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff Leave</title>
+<style>
+:root{--bg:#f3f5f4;--card:#ffffff;--text:#17211e;--muted:#64726d;--line:#dde4e1;--accent:#0f766e;--accent-text:#ffffff;--danger:#b42318;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1514;--card:#172120;--text:#e6efec;--muted:#93a39d;--line:#27332f;--accent:#2dd4bf;--accent-text:#04201c;--danger:#f97066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1514;--card:#172120;--text:#e6efec;--muted:#93a39d;--line:#27332f;--accent:#2dd4bf;--accent-text:#04201c;--danger:#f97066;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#2273ab 0%,#1f5a96 35%,#1d4f88 68%,#5a7a88 100%) fixed;color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0}
+h2{font-size:1.05rem;margin:0 0 14px}
+#appView{--card:#e9f0f6;--bg:#f4f8fc;--text:#1c2430;--muted:#555b63;--line:#c5d0da;--accent:#2574a9;--accent-text:#ffffff;--danger:#b42318;color:#1c2430;color-scheme:light}
+.card{background:var(--card);border:0;border-radius:8px;padding:20px;margin-bottom:16px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 16px}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+button.link{border:0;background:none;color:var(--danger);padding:4px 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.head{display:flex;align-items:center;gap:18px;background:#e9f0f6;color:#1c2430;border-radius:8px;padding:14px 20px;margin-bottom:16px;box-shadow:0 10px 28px rgba(0,0,0,.28);flex-wrap:wrap}
+.head img{width:120px;height:auto;display:block}
+.head .ttl{flex:1;min-width:190px}
+.head .ttl b{display:block;font-size:1.08rem}
+.head .ttl span{color:#555b63;font-size:.92rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.bar input{max-width:260px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.reason{white-space:normal;min-width:140px}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.empty{color:var(--muted);padding:18px 4px}
+.err{color:var(--danger);font-size:.9rem;min-height:1.3em;margin:8px 0 0}
+.ok{margin:8px 0 0;font-size:.92rem}
+.ok a{color:#2a6df4}
+.login{max-width:360px;margin:12vh auto 0}
+.hint{color:var(--muted);font-size:.85rem;margin-top:14px}
+
+.loginbg{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(180deg,#2273ab 0%,#1f5a96 35%,#1d4f88 68%,#5a7a88 100%);font-family:"Google Sans","Segoe UI",Roboto,system-ui,sans-serif}
+.lcard{width:100%;max-width:450px;background:#e9f0f6;border-radius:8px;padding:40px 40px 40px;box-shadow:0 18px 40px rgba(0,0,0,.35);color:#1c2430}
+.logo{display:block;margin:0 auto 34px;height:auto;width:216px;max-width:100%}
+.lfield{position:relative;margin-bottom:24px}
+.lfield label{font-size:.78rem;color:#555;margin-bottom:2px}
+.lfield input{background:#e8f0fe;color:#111;border:0;border-bottom:1px solid #7a7f87;border-radius:0;padding:8px 40px 8px 0;font-size:1rem}
+.lfield input:focus-visible{outline:0;border-bottom:2px solid #2574a9}
+.eye{position:absolute;right:0;bottom:4px;border:0;background:none;color:#5f6368;padding:4px;display:flex}
+.lactions{display:flex;justify-content:flex-end;align-items:center;gap:22px;margin-top:34px}
+.lactions a{color:#2a6df4;text-decoration:none;font-size:1.02rem}
+.lbtn{background:#2574a9;color:#fff;border:0;border-radius:6px;padding:13px 20px;font-size:1.02rem}
+.lbtn:focus-visible,.lactions a:focus-visible{outline:2px solid #1c2430;outline-offset:2px}
+.lcard .err{color:#b42318}
+.lhint{color:#e6eef6;font-size:.85rem;margin:16px 0 0}
+@media (max-width:420px){.lcard{padding:28px 22px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="loginbg" id="loginView" hidden>
+  <div class="lcard">
+    <img class="logo" alt="NTTF" src="data:image/png;base64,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">
+    <div class="lfield"><label for="user">Username</label><input id="user" autocomplete="username"></div>
+    <div class="lfield"><label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password">
+      <button type="button" class="eye" id="eyeBtn" aria-label="Show password"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 5C7 5 2.7 8.1 1 12.5 2.7 16.9 7 20 12 20s9.3-3.1 11-7.5C21.3 8.1 17 5 12 5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
+    </div>
+    <p class="err" id="loginErr" role="alert"></p>
+    <div class="lactions"><a href="#" id="resetLink">Reset Password?</a><button class="lbtn" id="loginBtn">Login</button></div>
+  </div>
+</div>
+
+<div class="wrap" id="appView" hidden>
+  <div class="head">
+    <img alt="NTTF" src="data:image/png;base64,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">
+    <div class="ttl"><b>Nettur Technical Training Foundation</b><span>Staff Leave</span></div>
+    <button class="lbtn" id="logoutBtn">Sign out</button>
+  </div>
+
+  <div class="card">
+    <h2>Add leave</h2>
+    <div class="grid">
+      <div><label for="name">Staff name</label><input id="name"></div>
+      <div><label for="type">Leave type</label>
+        <select id="type"><option>Casual</option><option>Sick</option><option>Other</option></select></div>
+      <div><label for="from">From</label><input id="from" type="date"></div>
+      <div><label for="to">To</label><input id="to" type="date"></div>
+      <div><label for="sub">Substitute staff</label><input id="sub"></div>
+      <div><label for="hours">Hours assigned</label><input id="hours" type="number" min="0.5" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div style="margin-bottom:14px"><label for="reason">Reason (optional)</label><input id="reason"></div>
+    <div style="margin-bottom:14px"><label for="pemail">Principal’s email</label><input id="pemail" type="email" autocomplete="off" placeholder="principal@college.edu"></div>
+    <button class="primary" id="addBtn">Add leave</button>
+    <p class="err" id="formErr" role="alert"></p>
+    <p class="ok" id="mailInfo" hidden></p>
+  </div>
+
+  <div class="card">
+    <div class="bar">
+      <h2 style="margin:0">Leave records</h2>
+      <input id="search" type="search" placeholder="Search by staff name" aria-label="Search by staff name">
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Substitute</th><th>Hours</th><th>Reason</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty">No leave records yet. Add the first one above.</div>
+  </div>
+</div>
+
+<script>
+var KEY = "staffLeave.records", AUTH = "staffLeave.auth";
+var USER = "admin", PASS = "admin123";
+var records = [];
+try { records = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { records = []; }
+var authed = false;
+try { authed = sessionStorage.getItem(AUTH) === "1"; } catch (e) {}
+
+function $(id) { return document.getElementById(id); }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(records)); } catch (e) {} }
+
+function show() {
+  $("loginView").hidden = authed;
+  $("appView").hidden = !authed;
+  if (authed) { render(); $("name").focus(); } else { $("user").focus(); }
+}
+
+function login() {
+  if ($("user").value.trim() === USER && $("pass").value === PASS) {
+    authed = true;
+    try { sessionStorage.setItem(AUTH, "1"); } catch (e) {}
+    $("pass").value = ""; $("loginErr").textContent = "";
+    show();
+  } else {
+    $("loginErr").textContent = "Wrong username or password. Try again.";
+  }
+}
+function logout() {
+  authed = false;
+  try { sessionStorage.removeItem(AUTH); } catch (e) {}
+  show();
+}
+
+function daysBetween(a, b) { return Math.round((new Date(b) - new Date(a)) / 86400000) + 1; }
+
+var PKEY = "staffLeave.principal";
+try { $("pemail").value = localStorage.getItem(PKEY) || ""; } catch (e) {}
+
+function sendMail(r, to) {
+  var lines = [
+    "Dear Sir,", "",
+    "A new leave has been recorded in the Staff Leave system.", "",
+    "Staff name: " + r.name,
+    "Leave type: " + r.type,
+    "From: " + r.from,
+    "To: " + r.to,
+    "Days: " + r.days,
+    "Substitute staff: " + (r.sub || "Not assigned"),
+    "Hours assigned: " + (r.hours || "Not specified"),
+    "Reason: " + (r.reason || "Not given"),
+    "", "Regards,", "Staff Leave System"
+  ];
+  var href = "mailto:" + to + "?subject=" + encodeURIComponent("Leave request: " + r.name + " (" + r.from + " to " + r.to + ")") + "&body=" + encodeURIComponent(lines.join("\r\n"));
+  var info = $("mailInfo");
+  info.innerHTML = "";
+  info.appendChild(document.createTextNode("Leave added. If your email app didn’t open, "));
+  var a = document.createElement("a");
+  a.href = href; a.textContent = "click here to email the principal";
+  info.appendChild(a);
+  info.appendChild(document.createTextNode("."));
+  info.hidden = false;
+  var h = document.createElement("a");
+  h.href = href; h.style.display = "none";
+  document.body.appendChild(h); h.click(); document.body.removeChild(h);
+}
+
+function addLeave() {
+  var name = $("name").value.trim(), from = $("from").value, to = $("to").value;
+  var err = $("formErr");
+  if (!name) { err.textContent = "Enter the staff name."; $("name").focus(); return; }
+  if (!from || !to) { err.textContent = "Pick both From and To dates."; return; }
+  if (to < from) { err.textContent = "The To date can’t be before the From date."; return; }
+  var pe = $("pemail").value.trim();
+  if (pe.indexOf("@") < 1) { err.textContent = "Enter the principal’s email."; $("pemail").focus(); return; }
+  err.textContent = "";
+  var hrs = $("hours").value;
+  if (hrs !== "" && Number(hrs) <= 0) { err.textContent = "Hours must be more than 0."; return; }
+  records.unshift({ id: Date.now(), name: name, type: $("type").value, from: from, to: to, days: daysBetween(from, to), sub: $("sub").value.trim(), hours: hrs, reason: $("reason").value.trim() });
+  persist();
+  try { localStorage.setItem(PKEY, pe); } catch (e) {}
+  sendMail(records[0], pe);
+  $("name").value = ""; $("sub").value = ""; $("hours").value = ""; $("reason").value = ""; $("from").value = ""; $("to").value = "";
+  render();
+  $("name").focus();
+}
+
+function cell(tr, text, cls) {
+  var td = document.createElement("td");
+  td.textContent = text;
+  if (cls) td.className = cls;
+  tr.appendChild(td);
+}
+
+function render() {
+  var q = $("search").value.trim().toLowerCase();
+  var list = records.filter(function (r) { return r.name.toLowerCase().indexOf(q) !== -1; });
+  var body = $("rows");
+  body.innerHTML = "";
+  list.forEach(function (r) {
+    var tr = document.createElement("tr");
+    cell(tr, r.name); cell(tr, r.type); cell(tr, r.from); cell(tr, r.to); cell(tr, String(r.days)); cell(tr, r.sub || "–"); cell(tr, r.hours ? String(r.hours) : "–"); cell(tr, r.reason || "–", "reason");
+    var td = document.createElement("td");
+    var b = document.createElement("button");
+    b.className = "link"; b.textContent = "Delete";
+    b.onclick = function () {
+      records = records.filter(function (x) { return x.id !== r.id; });
+      persist(); render();
+    };
+    td.appendChild(b); tr.appendChild(td);
+    body.appendChild(tr);
+  });
+  $("empty").hidden = list.length > 0;
+  $("empty").textContent = records.length ? "No records match that name." : "No leave records yet. Add the first one above.";
+}
+
+$("loginBtn").onclick = login;
+$("pass").onkeydown = function (e) { if (e.key === "Enter") login(); };
+$("user").onkeydown = function (e) { if (e.key === "Enter") $("pass").focus(); };
+$("logoutBtn").onclick = logout;
+$("eyeBtn").onclick = function () {
+  var f = $("pass"), showing = f.type === "text";
+  f.type = showing ? "password" : "text";
+  this.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+};
+$("resetLink").onclick = function (e) { e.preventDefault(); $("loginErr").textContent = "Ask the administrator to reset your password."; };
+$("addBtn").onclick = addLeave;
+$("reason").onkeydown = function (e) { if (e.key === "Enter") addLeave(); };
+$("search").oninput = render;
+show();
+</script>
+</body>
+</html>
